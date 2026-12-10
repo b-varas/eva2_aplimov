@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3d91"/>
+      <stop offset="1" stop-color="#1c6dd0"/>
+    </linearGradient>
+  </defs>
+  <path d="M80 8 L142 30 V78 C142 114 116 138 80 152 C44 138 18 114 18 78 V30 Z" fill="url(#g)"/>
+  <path d="M80 20 L130 38 V78 C130 107 109 127 80 139 C51 127 30 107 30 78 V38 Z" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.7"/>
+  <text x="80" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#ffffff">IPSS</text>
+  <text x="80" y="96" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#dbe7ff">SAN SEBASTIÁN</text>
+  <path d="M52 112 H108" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
+  <text x="80" y="128" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#dbe7ff">DESARROLLO MÓVIL</text>
+</svg>

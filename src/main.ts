@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { ErrorHandler, inject, provideAppInitializer } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import {
   RouteReuseStrategy,
@@ -6,12 +8,13 @@ import {
   withPreloading,
   PreloadAllModules,
 } from '@angular/router';
-import { provideHttpClient } from '@angular/common/http';
 import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
+import { defineCustomElements } from '@ionic/pwa-elements/loader';
 
 import { AppComponent } from './app/app.component';
 import { routes } from './app/app.routes';
-import { defineCustomElements } from '@ionic/pwa-elements/loader';
+import { AuthService } from './app/services/auth.service';
+import { GlobalErrorHandler } from './app/services/global-error-handler';
 
 defineCustomElements(window);
 bootstrapApplication(AppComponent, {
@@ -20,5 +23,9 @@ bootstrapApplication(AppComponent, {
     provideIonicAngular(),
     provideRouter(routes, withPreloading(PreloadAllModules), withComponentInputBinding()),
     provideHttpClient(),
+    // Restaura la sesión (Firebase o local) antes de pintar las rutas.
+    provideAppInitializer(() => inject(AuthService).init()),
+    // Captura centralizada de errores no controlados (depuración).
+    { provide: ErrorHandler, useClass: GlobalErrorHandler },
   ],
 });

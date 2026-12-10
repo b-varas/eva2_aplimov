@@ -1,44 +1,45 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-title>Mis tareas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button data-testid="logout" (click)="cerrarSesion()">
+        <ion-icon name="log-out" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <!-- Usuario activo (Multiusuario) -->
-  <ion-item>
-    <ion-input label="Usuario activo" labelPlacement="floating" [(ngModel)]="usuario"></ion-input>
-    <ion-button slot="end" fill="clear" (click)="cambiarUsuario()">
-      <ion-icon name="person" slot="start"></ion-icon>
-      Cambiar
-    </ion-button>
-  </ion-item>
+  <!-- Sesión autenticada (Firebase o modo local) -->
+  <ion-note class="sesion" data-testid="session"> <strong>{{ usuario() }}</strong> · {{ proveedor() }} </ion-note>
 
   <!-- Formulario de tarea -->
   <ion-item>
-    <ion-input label="Título" labelPlacement="floating" [(ngModel)]="titulo"></ion-input>
+    <ion-input data-testid="task-title" label="Título" labelPlacement="floating" [(ngModel)]="titulo"></ion-input>
   </ion-item>
   <ion-item>
-    <ion-textarea label="Descripción" labelPlacement="floating" [(ngModel)]="descripcion"></ion-textarea>
+    <ion-textarea
+      data-testid="task-description"
+      label="Descripción"
+      labelPlacement="floating"
+      [(ngModel)]="descripcion"
+    ></ion-textarea>
   </ion-item>
 
   <!-- Vista previa de la foto ANTES de guardar -->
   @if (foto()) {
-    <div class="ion-margin-top" style="display: flex; align-items: center; gap: 12px;">
-      <img [src]="foto()" alt="Vista previa" style="width: 90px; height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid #ccc;" />
-      <div>
-        <p style="margin: 0 0 4px 0; font-size: 0.9rem;">Foto lista para adjuntar</p>
-        <ion-button fill="outline" color="danger" size="small" (click)="foto.set(null)">
-          Quitar foto
-        </ion-button>
-      </div>
+  <div class="foto-preview">
+    <img [src]="foto()" alt="Vista previa" />
+    <div>
+      <p>Foto lista para adjuntar</p>
+      <ion-button fill="outline" color="danger" size="small" (click)="foto.set(null)"> Quitar foto </ion-button>
     </div>
+  </div>
   }
 
-
   <!-- Botones de acción -->
-  <div class="ion-margin-top" style="display: flex; flex-wrap: wrap; gap: 8px;">
-    <ion-button (click)="guardar()">
+  <div class="acciones ion-margin-top">
+    <ion-button data-testid="save-task" (click)="guardar()">
       {{ editandoId !== null ? 'Actualizar tarea' : 'Guardar tarea' }}
     </ion-button>
 
@@ -47,52 +48,48 @@
       Foto
     </ion-button>
 
-    <ion-button fill="outline" (click)="importar()" [disabled]="cargando">
+    <ion-button fill="outline" data-testid="import" (click)="importar()" [disabled]="cargando">
       {{ cargando ? 'Importando...' : 'Importar tareas' }}
     </ion-button>
 
-    <ion-button fill="outline" color="success" (click)="sincronizar()" [disabled]="cargando">
+    <ion-button fill="outline" color="success" data-testid="sync" (click)="sincronizar()" [disabled]="cargando">
       <ion-icon name="cloud-upload" slot="start"></ion-icon>
       Sincronizar
     </ion-button>
   </div>
 
   @if (mensaje) {
-    <p class="ion-margin-top">{{ mensaje }}</p>
+  <p class="ion-margin-top" data-testid="message">{{ mensaje }}</p>
   }
 
   <!-- Lista de tareas -->
   <ion-list class="ion-margin-top">
     @for (t of tareas(); track t.id) {
-      <ion-item>
-        <ion-label>
-          <h2>{{ t.title }}</h2>
-          <p>{{ t.description }}</p>
+    <ion-item>
+      <ion-label>
+        <h2>{{ t.title }}</h2>
+        <p>{{ t.description }}</p>
 
-          @if (t.photo) {
-            <img [src]="t.photo" alt="Foto de la tarea" style="max-width: 120px; border-radius: 8px; margin-top: 6px; display: block;" />
-          }
+        @if (t.photo) {
+        <img class="foto-tarea" [src]="t.photo" alt="Foto de la tarea" />
+        } @if (t.lat !== undefined && t.lng !== undefined) {
+        <small class="ubicacion"> 📍 {{ t.lat | number: '1.4-4' }}, {{ t.lng | number: '1.4-4' }} </small>
+        }
+      </ion-label>
 
-          @if (t.lat !== undefined && t.lng !== undefined) {
-            <small style="display: block; margin-top: 4px;">
-              📍 {{ t.lat | number:'1.4-4' }}, {{ t.lng | number:'1.4-4' }}
-            </small>
-          }
-        </ion-label>
-
-        <ion-buttons slot="end">
-          <ion-button (click)="editar(t)">
-            <ion-icon name="create" slot="icon-only"></ion-icon>
-          </ion-button>
-          <ion-button color="danger" (click)="eliminar(t.id)">
-            <ion-icon name="trash" slot="icon-only"></ion-icon>
-          </ion-button>
-        </ion-buttons>
-      </ion-item>
+      <ion-buttons slot="end">
+        <ion-button (click)="editar(t)">
+          <ion-icon name="create" slot="icon-only"></ion-icon>
+        </ion-button>
+        <ion-button color="danger" (click)="eliminar(t.id)">
+          <ion-icon name="trash" slot="icon-only"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-item>
     } @empty {
-      <ion-item>
-        <ion-label>No hay tareas pendientes</ion-label>
-      </ion-item>
+    <ion-item>
+      <ion-label data-testid="empty">No hay tareas pendientes</ion-label>
+    </ion-item>
     }
   </ion-list>
 </ion-content>

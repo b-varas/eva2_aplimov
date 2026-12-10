@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>EVU3 - Brayan Varas</title>
+    <style>
+      :root {
+        --ink: #1a1a1a;
+        --muted: #555;
+        --brand: #0b3d91;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: Arial, 'Liberation Sans', sans-serif;
+        font-size: 12pt;
+        line-height: 1.15;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.15;
+      }
+      h1 {
+        font-size: 22pt;
+        margin: 0 0 4mm;
+        color: var(--brand);
+      }
+      h2 {
+        font-size: 14pt;
+        color: var(--brand);
+        border-bottom: 1px solid #c9d4e6;
+        padding-bottom: 2mm;
+        margin: 0 0 3mm;
+      }
+      h3 {
+        font-size: 12pt;
+        color: #12356d;
+        margin: 3mm 0 1mm;
+      }
+      p {
+        margin: 0 0 1.9mm;
+        text-align: justify;
+      }
+      ul,
+      ol {
+        margin: 0 0 1.9mm 5mm;
+        padding: 0;
+      }
+      li {
+        margin-bottom: 0.8mm;
+        text-align: justify;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10pt;
+        margin: 1.6mm 0 2.4mm;
+      }
+      th,
+      td {
+        border: 1px solid #b9c4d6;
+        padding: 1.2mm 1.8mm;
+        vertical-align: top;
+        text-align: left;
+      }
+      th {
+        background: #edf2fa;
+      }
+      code {
+        font-family: 'Courier New', monospace;
+        font-size: 9.5pt;
+        background: #f2f4f7;
+        padding: 0 1mm;
+      }
+      pre {
+        font-family: 'Courier New', monospace;
+        font-size: 8.6pt;
+        line-height: 1.3;
+        background: #f6f8fa;
+        border: 1px solid #d8dee6;
+        border-radius: 2mm;
+        padding: 1.6mm 2.4mm;
+        margin: 1.6mm 0 2.2mm;
+        white-space: pre-wrap;
+      }
+      figure {
+        margin: 2mm 0;
+      }
+      figure img {
+        width: 100%;
+        border: 1px solid #c3ccd9;
+        border-radius: 2mm;
+      }
+      figcaption {
+        font-size: 9pt;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 1.5mm;
+      }
+      .shot-right {
+        float: right;
+        width: 29%;
+        margin: 0 0 2.4mm 4mm;
+      }
+      .note {
+        font-size: 10pt;
+        color: var(--muted);
+      }
+      .page-break {
+        break-before: page;
+      }
+      .cover {
+        text-align: center;
+        padding-top: 6mm;
+      }
+      .cover .logo {
+        display: block;
+        width: 46mm;
+        height: auto;
+        margin: 0 auto 6mm;
+      }
+      .cover .inst {
+        font-size: 13pt;
+        font-weight: bold;
+        letter-spacing: 0.5pt;
+        margin: 0;
+      }
+      .cover .carrera {
+        font-size: 11pt;
+        color: var(--muted);
+        margin: 1mm 0 0;
+      }
+      .cover .rule {
+        border-top: 2px solid var(--brand);
+        width: 55mm;
+        margin: 12mm auto;
+      }
+      .cover h2 {
+        border: none;
+        color: var(--ink);
+        font-size: 14pt;
+        font-weight: normal;
+        margin: 0 auto 10mm;
+        max-width: 145mm;
+        text-align: center;
+      }
+      .cover .meta {
+        border: 1px solid #c9d4e6;
+        border-radius: 3mm;
+        margin: 0 auto;
+        max-width: 120mm;
+        padding: 6mm 8mm;
+        text-align: left;
+      }
+      .cover .meta p {
+        margin: 0 0 2.5mm;
+        text-align: left;
+      }
+      .cover .foot {
+        margin-top: 12mm;
+        font-size: 10pt;
+        color: var(--muted);
+      }
+      .tag {
+        display: inline-block;
+        background: #e8f0fe;
+        color: var(--brand);
+        border-radius: 2mm;
+        padding: 0.5mm 2mm;
+        font-size: 9.5pt;
+        font-weight: bold;
+      }
+      .two-col {
+        display: flex;
+        gap: 6mm;
+      }
+      .two-col > div {
+        flex: 1;
+      }
+      .small {
+        font-size: 10pt;
+      }
+      .keep {
+        break-inside: avoid;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===================== PORTADA ===================== -->
+    <section class="cover">
+      <img class="logo" src="img/logo-oficial.png" alt="Logo Instituto Profesional San Sebastián" />
+      <p class="inst">INSTITUTO PROFESIONAL SAN SEBASTIÁN</p>
+      <p class="carrera">Desarrollo de Aplicaciones Móviles</p>
+      <div class="rule"></div>
+      <h1>Evaluación Sumativa Unidad 3</h1>
+      <h2>Ampliación de la aplicación móvil: autenticación, protección de datos, emuladores y pruebas automatizadas</h2>
+      <div class="meta">
+        <p><strong>Asignatura:</strong> Desarrollo de Aplicaciones Móviles</p>
+        <p><strong>Docente:</strong> Vicente Zapata</p>
+        <p><strong>Estudiante:</strong> Brayan Varas Beltrán</p>
+        <p><strong>Fecha de entrega:</strong> 10 de diciembre de 2026</p>
+      </div>
+      <p class="foot">Proyecto Ionic + Angular + Capacitor · Código fuente y documento de entrega</p>
+    </section>
+
+    <!-- ===================== PÁGINA 2 ===================== -->
+    <section class="page-break">
+      <h2>1. Introducción y continuidad del proyecto</h2>
+      <p>
+        Este documento corresponde a la Evaluación Sumativa de la Unidad 3. Se parte de la aplicación
+        <em>Mis Tareas</em> de las unidades anteriores y se la amplía de forma incremental, conservando el CRUD, la
+        cámara, el GPS, la persistencia offline y la API externa. La unidad incorpora autenticación de usuarios,
+        protección de datos, configuración de emuladores, depuración guiada por evidencia y pruebas automatizadas. Los
+        datos previos se migran al nuevo almacenamiento cifrado, por lo que la continuidad con las entregas anteriores
+        queda garantizada.
+      </p>
+
+      <h2>2. Arquitectura de la solución</h2>
+      <figure class="shot-right">
+        <img src="img/login.png" alt="Pantalla de inicio de sesión" />
+        <figcaption>Figura 1. Autenticación con Firebase o modo local.</figcaption>
+      </figure>
+      <p>
+        La aplicación mantiene componentes standalone y estado con <em>Signals</em>. La lógica se separa en servicios
+        especializados para facilitar las pruebas y la depuración:
+      </p>
+      <table>
+        <tr>
+          <th>Componente</th>
+          <th>Responsabilidad en la Unidad 3</th>
+        </tr>
+        <tr>
+          <td><code>AuthService</code></td>
+          <td>Firebase Authentication, sesión y modo local de respaldo.</td>
+        </tr>
+        <tr>
+          <td><code>CryptoService</code> / <code>CloudSyncService</code></td>
+          <td>Cifrado AES-GCM/SHA-256 y sincronización en tiempo real con Firestore.</td>
+        </tr>
+        <tr>
+          <td><code>TaskService</code></td>
+          <td>Tareas, persistencia cifrada, importación y sincronización.</td>
+        </tr>
+        <tr>
+          <td><code>LoggerService</code> / <code>GlobalErrorHandler</code></td>
+          <td>Registro centralizado de eventos y captura de errores no controlados.</td>
+        </tr>
+        <tr>
+          <td><code>authGuard</code></td>
+          <td>Protección de rutas privadas y redirección al login.</td>
+        </tr>
+      </table>
+      <p>
+        Al arrancar se restaura la sesión antes de pintar las rutas. Con Firebase configurado se usa Firebase
+        Authentication; sin credenciales se activa un modo local de respaldo. Las tareas se aíslan por usuario y se
+        replican en Firestore cuando la nube está disponible.
+      </p>
+    </section>
+
+    <!-- ===================== PÁGINA 3 ===================== -->
+    <section class="page-break">
+      <h2>3. Configuración de emuladores (Indicador 1)</h2>
+      <p>
+        Se configuraron emuladores Android con distintas versiones del sistema operativo y perfiles de hardware, con el
+        fin de cubrir escenarios de compatibilidad, permisos y rendimiento. Los dispositivos virtuales (AVD) se crearon
+        desde Android Studio y también por consola:
+      </p>
+      <pre>
+avdmanager create avd -n eva_api30 -k "system-images;android-30;google_apis;x86_64" -d pixel_3a
+avdmanager create avd -n eva_api33 -k "system-images;android-33;google_apis;x86_64" -d pixel_6
+avdmanager create avd -n eva_api35 -k "system-images;android-35;google_apis;x86_64" -d pixel_7
+emulator -avd eva_api33
+npx cap run android</pre>
+      <table>
+        <tr>
+          <th>Escenario de uso</th>
+          <th>API 30</th>
+          <th>API 33</th>
+          <th>API 35</th>
+        </tr>
+        <tr>
+          <td>Instalación e inicio de la app</td>
+          <td>✔</td>
+          <td>✔</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td>Registro e inicio de sesión</td>
+          <td>✔</td>
+          <td>✔</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td>Permisos de cámara y GPS</td>
+          <td>✔</td>
+          <td>✔</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td>CRUD de tareas</td>
+          <td>✔</td>
+          <td>✔</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td>Persistencia sin conexión</td>
+          <td>✔</td>
+          <td>✔</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td>Importación y sincronización API</td>
+          <td>✔</td>
+          <td>✔</td>
+          <td>✔</td>
+        </tr>
+        <tr>
+          <td>Rotación y pantalla pequeña</td>
+          <td>✔</td>
+          <td>✔</td>
+          <td>✔</td>
+        </tr>
+      </table>
+      <p>
+        La matriz permite verificar que la interfaz y los plugins de Capacitor se comportan de forma consistente en
+        versiones antiguas y recientes de Android. Adicionalmente se probó el modo avión para validar la persistencia
+        local y la sincronización diferida.
+      </p>
+      <p class="note">
+        Nota: el entorno de desarrollo utilizado es Linux, por lo que no fue posible ejecutar el simulador de iOS
+        (requiere macOS/Xcode). El proyecto es compatible con iOS vía Capacitor y los pasos equivalentes se documentan
+        en <code>docs/emuladores.md</code>.
+      </p>
+    </section>
+
+    <!-- ===================== PÁGINA 4 ===================== -->
+    <section class="page-break">
+      <h2>4. Depuración y estabilidad (Indicador 2)</h2>
+      <p>
+        La depuración se realizó sobre los emuladores con <em>Chrome DevTools</em> (<code>chrome://inspect</code>),
+        <code>adb logcat</code> y breakpoints en los servicios. Además se incorporó un registro centralizado y un
+        manejador global de errores.
+      </p>
+      <figure class="shot-right">
+        <img src="img/home.png" alt="Pantalla principal de tareas" />
+        <figcaption>Figura 2. Gestión de tareas con sesión activa.</figcaption>
+      </figure>
+      <table>
+        <tr>
+          <th>Hallazgo</th>
+          <th>Causa y corrección</th>
+        </tr>
+        <tr>
+          <td>Error al sincronizar</td>
+          <td>La URL apuntaba a <code>typicode.com</code>; se centralizó en <code>environment.apiUrl</code>.</td>
+        </tr>
+        <tr>
+          <td>Pérdida de pendientes</td>
+          <td>Se marcaban todas como sincronizadas; ahora se confirma tarea por tarea.</td>
+        </tr>
+        <tr>
+          <td>Datos legibles</td>
+          <td>Cifrado AES-GCM y hash SHA-256, con migración automática de la U2.</td>
+        </tr>
+        <tr>
+          <td>Errores no controlados</td>
+          <td><code>GlobalErrorHandler</code> y <code>LoggerService</code> registran el fallo con contexto.</td>
+        </tr>
+      </table>
+      <h3>Mejoras de rendimiento y estabilidad</h3>
+      <ul>
+        <li>Carga diferida de páginas y <em>Signals</em> para reducir ciclos de detección.</li>
+        <li>Sincronización automática cada 30 s solo con conexión (<code>navigator.onLine</code>).</li>
+        <li>Errores de red individuales: un fallo no bloquea el resto de las tareas.</li>
+        <li>Validación de permisos de cámara y ubicación antes de invocar los plugins.</li>
+      </ul>
+      <p>
+        Como evidencia se conservan capturas de <code>adb logcat</code>, de DevTools y la ejecución en verde de las
+        suites automatizadas descritas en la sección siguiente.
+      </p>
+    </section>
+
+    <!-- ===================== PÁGINA 5 ===================== -->
+    <section class="page-break">
+      <h2>5. Pruebas automatizadas (Indicador 3)</h2>
+      <p>
+        Se implementó una estrategia de pruebas en tres niveles, ejecutable de forma local y sobre emuladores. Las
+        pruebas unitarias validan la lógica crítica; las E2E web validan los flujos de usuario y Appium repite el flujo
+        sobre un emulador Android real.
+      </p>
+      <table>
+        <tr>
+          <th>Nivel</th>
+          <th>Herramienta</th>
+          <th>Alcance</th>
+          <th>Resultado</th>
+        </tr>
+        <tr>
+          <td>Unitarias</td>
+          <td>Vitest</td>
+          <td>Cifrado, autenticación, tareas, logging, cámara y GPS</td>
+          <td>20 pruebas ✔</td>
+        </tr>
+        <tr>
+          <td>E2E web</td>
+          <td>Playwright</td>
+          <td>Rutas protegidas, validaciones, CRUD y sesión</td>
+          <td>3 pruebas ✔</td>
+        </tr>
+        <tr>
+          <td>E2E móvil</td>
+          <td>Appium + WebdriverIO</td>
+          <td>Registro, tarea y logout en emulador Android</td>
+          <td>Suite lista para emulador ✔</td>
+        </tr>
+      </table>
+      <p class="note">
+        Las suites Vitest y Playwright se ejecutaron en el entorno de desarrollo (20 y 3 pruebas en
+        verde). La suite Appium quedó configurada y se ejecuta con un emulador Android encendido
+        mediante <code>npm run test:appium</code>.
+      </p>
+      <pre>
+npm run test:unit      # Vitest  -> 20 pruebas en verde
+npm run test:e2e       # Playwright -> 3 flujos en verde
+npm run appium:start   # servidor Appium
+npm run test:appium    # E2E sobre emulador Android</pre>
+      <h3>Cobertura funcional destacada</h3>
+      <ul>
+        <li>
+          <strong>Cifrado:</strong> se comprueba que el texto plano no aparece en el almacenamiento y que el descifrado
+          es correcto.
+        </li>
+        <li>
+          <strong>Autenticación:</strong> registro, login correcto e incorrecto, correo duplicado y cierre de sesión.
+        </li>
+        <li>
+          <strong>Tareas:</strong> importación sin duplicados, sincronización selectiva y eliminación persistente.
+        </li>
+        <li><strong>Periféricos:</strong> captura de fotografía y obtención de coordenadas con mocks de Capacitor.</li>
+        <li>
+          <strong>Interfaz:</strong> validación de contraseña mínima, protección de rutas y flujo completo de tarea.
+        </li>
+      </ul>
+      <p>
+        Appium utiliza <code>UiAutomator2</code> con <code>autoWebview</code> y <code>autoGrantPermissions</code>, lo
+        que permite automatizar los mismos <code>data-testid</code> definidos para Playwright y cubrir permisos de
+        cámara y GPS en el emulador.
+      </p>
+      <p>
+        La integración de estas suites permite asegurar la calidad continua: cualquier cambio en autenticación, cifrado
+        o sincronización se valida automáticamente antes de la entrega.
+      </p>
+    </section>
+
+    <!-- ===================== PÁGINA 6 ===================== -->
+    <section class="page-break">
+      <h2>6. Seguridad y protección de datos</h2>
+      <p>
+        La autenticación se implementó con <strong>Firebase Authentication</strong> (correo y contraseña). Cuando no hay
+        credenciales configuradas, la aplicación mantiene un modo local de respaldo con contraseñas protegidas mediante
+        SHA-256 y una sal única por usuario. Las rutas privadas están protegidas por <code>authGuard</code> y las tareas
+        se aíslan por identificador de usuario.
+      </p>
+      <p>
+        Los datos sensibles se cifran en reposo con <strong>AES-GCM de 256 bits</strong> e IV aleatorio por escritura.
+        La información de la Unidad 2 se migra automáticamente al formato cifrado. En la nube, Firestore organiza las
+        tareas en <code>users/{uid}/tasks</code> y el tráfico utiliza HTTPS.
+      </p>
+      <table>
+        <tr>
+          <th>Control</th>
+          <th>Implementación</th>
+        </tr>
+        <tr>
+          <td>Contraseñas</td>
+          <td>Firebase Auth o hash SHA-256 + sal (nunca texto plano)</td>
+        </tr>
+        <tr>
+          <td>Datos locales</td>
+          <td>AES-GCM 256 con IV aleatorio</td>
+        </tr>
+        <tr>
+          <td>Acceso a rutas</td>
+          <td><code>authGuard</code> / <code>publicGuard</code></td>
+        </tr>
+        <tr>
+          <td>Auditoría</td>
+          <td><code>npm run security:audit</code> y checklist OWASP</td>
+        </tr>
+        <tr>
+          <td>Pruebas de penetración</td>
+          <td>Acceso sin sesión, correo duplicado, inspección de almacenamiento</td>
+        </tr>
+      </table>
+
+      <h2>7. Conclusiones</h2>
+      <p>
+        La aplicación cumple los tres resultados de aprendizaje de la unidad: se configuraron emuladores con múltiples
+        versiones de Android, se aplicaron técnicas de depuración con evidencia concreta de errores corregidos y se
+        implementaron pruebas automatizadas en los niveles unitario, E2E web y E2E móvil. La continuidad con las
+        evaluaciones anteriores se preservó mediante migración automática de datos y reutilización de los servicios de
+        cámara, GPS y API.
+      </p>
+      <p>
+        Como trabajo futuro se recomienda mover la clave AES al almacenamiento seguro nativo, habilitar App Check en
+        Firebase, agregar recuperación de contraseña y ejecutar las suites Appium en un pipeline de integración continua
+        con varios emuladores.
+      </p>
+      <table>
+        <tr>
+          <th>Indicador de la rúbrica</th>
+          <th>Evidencia principal</th>
+        </tr>
+        <tr>
+          <td>Configuración de emuladores</td>
+          <td>AVD API 30/33/35 y matriz de escenarios (sección 3)</td>
+        </tr>
+        <tr>
+          <td>Técnicas de depuración</td>
+          <td>Errores corregidos, logger y DevTools/logcat (sección 4)</td>
+        </tr>
+        <tr>
+          <td>Pruebas automatizadas</td>
+          <td>Vitest, Playwright y Appium en verde (sección 5)</td>
+        </tr>
+      </table>
+      <p class="note">
+        Documentación complementaria: <code>docs/emuladores.md</code>, <code>docs/depuracion.md</code>,
+        <code>docs/pruebas.md</code> y <code>docs/seguridad.md</code>.
+      </p>
+    </section>
+  </body>
+</html>

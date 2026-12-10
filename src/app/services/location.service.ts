@@ -1,11 +1,18 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { Geolocation } from '@capacitor/geolocation';
 
-export interface Coords { lat: number; lng: number; }
+import { LoggerService } from './logger.service';
+
+export interface Coords {
+  lat: number;
+  lng: number;
+}
 
 @Injectable({ providedIn: 'root' })
 export class LocationService {
+  private readonly logger = inject(LoggerService);
+
   async getCurrentLocation(): Promise<Coords | null> {
     try {
       if (Capacitor.isNativePlatform()) {
@@ -21,7 +28,7 @@ export class LocationService {
       });
       return { lat: pos.coords.latitude, lng: pos.coords.longitude };
     } catch (e) {
-      console.warn('No se pudo obtener la ubicación', e);
+      this.logger.warn('No se pudo obtener la ubicación', e);
       return null;
     }
   }

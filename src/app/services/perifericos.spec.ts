@@ -1,6 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
+import { LocationService } from './location.service';
+import { PhotoService } from './photo.service';
+
 vi.mock('@capacitor/camera', () => ({
   CameraResultType: { DataUrl: 'dataUrl', Uri: 'uri', Base64: 'base64' },
   CameraSource: { Camera: 'CAMERA', Photos: 'PHOTOS', Prompt: 'PROMPT' },
@@ -10,9 +13,9 @@ vi.mock('@capacitor/camera', () => ({
       dataUrl: 'data:image/jpeg;base64,fotoDePrueba',
       webPath: 'data:image/jpeg;base64,fotoDePrueba',
       format: 'jpeg',
-      saved: false
-    })
-  }
+      saved: false,
+    }),
+  },
 }));
 
 vi.mock('@capacitor/geolocation', () => ({
@@ -22,15 +25,12 @@ vi.mock('@capacitor/geolocation', () => ({
       coords: {
         latitude: -33.4489,
         longitude: -70.6693,
-        accuracy: 10
+        accuracy: 10,
       },
-      timestamp: Date.now()
-    })
-  }
+      timestamp: Date.now(),
+    }),
+  },
 }));
-
-import { PhotoService } from './photo.service';
-import { LocationService } from './location.service';
 
 describe('Pruebas Automatizadas de Periféricos', () => {
   let photoService: PhotoService;

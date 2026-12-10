@@ -1,0 +1,72 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>{{ modoRegistro ? 'Crear cuenta' : 'Iniciar sesión' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="login-wrapper">
+    <div class="login-card">
+      <h1>Mis Tareas</h1>
+      <p class="subtitulo">Desarrollo de Aplicaciones Móviles · Unidad 3</p>
+      <ion-note class="proveedor">Autenticación: {{ proveedor }}</ion-note>
+
+      <ion-item>
+        <ion-input
+          data-testid="email"
+          label="Correo electrónico"
+          labelPlacement="floating"
+          type="email"
+          autocomplete="email"
+          [(ngModel)]="email"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          data-testid="password"
+          label="Contraseña"
+          labelPlacement="floating"
+          type="password"
+          autocomplete="current-password"
+          [(ngModel)]="password"
+        ></ion-input>
+      </ion-item>
+
+      @if (modoRegistro) {
+      <ion-item>
+        <ion-input
+          data-testid="confirmar"
+          label="Confirmar contraseña"
+          labelPlacement="floating"
+          type="password"
+          autocomplete="new-password"
+          [(ngModel)]="confirmar"
+        ></ion-input>
+      </ion-item>
+      } @if (errorLocal() || error()) {
+      <ion-note color="danger" class="mensaje-error" data-testid="login-error">
+        {{ errorLocal() || error() }}
+      </ion-note>
+      }
+
+      <ion-button expand="block" class="ion-margin-top" data-testid="submit" [disabled]="cargando()" (click)="enviar()">
+        @if (cargando()) {
+        <ion-spinner name="crescent"></ion-spinner>
+        } @else { {{ modoRegistro ? 'Registrarme' : 'Entrar' }} }
+      </ion-button>
+
+      <ion-button expand="block" fill="clear" data-testid="toggle-mode" (click)="alternarModo()">
+        {{ modoRegistro ? 'Ya tengo cuenta' : 'Crear una cuenta nueva' }}
+      </ion-button>
+
+      @if (!esFirebase) {
+      <ion-note color="medium" class="nota-local">
+        Firebase no está configurado. Se está usando el modo local de respaldo con contraseñas cifradas; para la entrega
+        final agrega tus credenciales en
+        <code>src/environments/environment.ts</code>.
+      </ion-note>
+      }
+    </div>
+  </div>
+</ion-content>

@@ -1,5 +1,5 @@
-import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 export interface RemoteTodo {
@@ -18,7 +18,7 @@ export class ApiService {
     return firstValueFrom(
       this.http.get<RemoteTodo[]>(`${this.baseUrl}/todos`, {
         params: { _limit: limit },
-      })
+      }),
     );
   }
 }
